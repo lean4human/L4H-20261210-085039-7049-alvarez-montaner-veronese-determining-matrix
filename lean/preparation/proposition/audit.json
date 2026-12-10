@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest prime p = 2 and the smallest allowed m = r + 2 are included. The empty block at m = r + 1 is excluded by the strict bound.",
+      "clause": "parameters",
+      "conclusion": "Each admissible triple is required to satisfy the complete simple spectrum assertion for its own matrix.",
+      "definitions": "The integer difference defining d agrees with the subtraction on natural numbers because m is at least r plus two.",
+      "dependencies": "Mathlib supplies natural-number primality and Fin. All numerical hypotheses are visible in the proposition.",
+      "hypotheses": "Nat.Prime p imposes prime characteristic, 0 < r gives positive r, and r + 1 < m also supplies positivity of m.",
+      "nonvacuity": "The triple p = 2, m = 3, r = 1 satisfies the hypotheses and gives a matrix of dimension one.",
+      "quantifiers": "Every admissible triple is quantified universally before the hypotheses and the choice of roots.",
+      "scope_and_credit": "Section 4.2 on page 9 gives the positive Veronese index and Section 4.3 on page 10 gives the same range for the matrix construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the degree-zero and degree-m(p−1) coefficients are one, from the all-zero and the all-maximum digit tuples.",
+      "clause": "digit-polynomial",
+      "conclusion": "At a nonnegative integer k, taking the kth coefficient gives the count of m ordered digits with that total.",
+      "definitions": "Finset.range p sums the monomials from degree zero through p minus one, and the coefficient function raises that polynomial to the mth power.",
+      "dependencies": "Mathlib polynomial addition, multiplication and coefficients over the natural numbers implement the finite generating polynomial.",
+      "hypotheses": "Primality gives p at least two, so the summation includes both the constant and linear terms and ends at the correct upper digit.",
+      "nonvacuity": "At p = 2 the digit polynomial is 1 + X, and its mth power has the usual binomial coefficients.",
+      "quantifiers": "The coefficient definition applies at every integer k for the fixed prime p and positive number m of variables.",
+      "scope_and_credit": "Section 4.3 on page 10 identifies the quotient rank with the coefficient of the same polynomial, with the dummy indeterminate renamed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities are strict, so k = 0 and k = m(p−1) remain admissible and have coefficient one.",
+      "clause": "coefficient-support",
+      "conclusion": "Polynomial coefficients implement the zero extension on both sides of the source interval.",
+      "definitions": "The explicit integer guard gives zero for negative k. When k is nonnegative, Int.toNat preserves k and the coefficient operation gives zero beyond the polynomial degree.",
+      "dependencies": "The two branches use integer comparison and the Mathlib coefficient API. The upper support bound follows from the monomial degrees in the digit polynomial.",
+      "hypotheses": "The maximal total of m digits of size at most p minus one is m(p−1), and the prime assumption ensures the digit set is nonempty.",
+      "nonvacuity": "For p = 2 and m = 3, the coefficients at −1 and 4 vanish, while those at 0 and 3 are one.",
+      "quantifiers": "Both out-of-range tests concern arbitrary signed indices, including the integer entry indices of the matrix.",
+      "scope_and_credit": "Page 10 sets out the polynomial and the zero convention. The stray terminal equality to zero in its symmetry line conflicts with the displayed polynomial at k = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 1 there is one entry at coefficient index (r+1)(p−1). For d > 1 the formula covers all corner entries with the same indexing.",
+      "clause": "determining-matrix",
+      "conclusion": "The row and column order and the coefficient at every entry agree with the determining matrix on page 10.",
+      "definitions": "At Lean indices a and c the integer argument is p(r+a+1) − (r+c+1), which equals r(p−1)+pi−j for i=a+1 and j=c+1.",
+      "dependencies": "The matrix constructor applies the signed coefficient function and casts its natural-number value to the reals.",
+      "hypotheses": "The dimension bound makes each Fin type have exactly d elements. Signed evaluation of the coefficient argument preserves subtraction.",
+      "nonvacuity": "For p = 2, m = 3 and r = 1 the only entry is the coefficient of z squared in (1+z) cubed, namely 3.",
+      "quantifiers": "Rows and columns each range over all d indices, and adding one to the underlying Fin value gives the corresponding paper index.",
+      "scope_and_credit": "Section 4.3 fixes the same twisted Veronese matrix, with attribution in the paper to the construction used by Enescu and Yao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 1 the singleton enumeration is automatically injective, with the sole factor still forced by the polynomial identity.",
+      "clause": "pairwise-distinct-roots",
+      "conclusion": "Combined with the full polynomial identity, injectivity makes every complex eigenvalue have algebraic multiplicity one.",
+      "definitions": "Function.Injective states that two indices with equal root values are equal, which is equivalent to pairwise distinct values.",
+      "dependencies": "The enumeration is over the complex numbers and the next conjunct identifies its values with the characteristic roots.",
+      "hypotheses": "The witnesses are chosen after the prime and positivity hypotheses. The domain has the same cardinality as either matrix index type.",
+      "nonvacuity": "At d = 2 the injectivity condition requires the two roots to differ, and the identity still accounts for both roots.",
+      "quantifiers": "For each admissible triple, the existential function enumerates d complex numbers. Injectivity holds for every pair of indices in that enumeration.",
+      "scope_and_credit": "The final bullet of Section 5 asks the distinctness question and Remark 4.5 records the author’s numerical conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the polynomial is T minus the unique diagonal entry, and the product consists of exactly that one monic linear factor.",
+      "clause": "characteristic-polynomial",
+      "conclusion": "Equality of polynomials accounts for every characteristic root with multiplicity. A degree-d characteristic polynomial with d distinct complex roots gives a complex eigenbasis.",
+      "definitions": "Matrix.map Complex.ofRealHom gives the entrywise complex matrix. Its charpoly is det(TI−U), and Polynomial.C embeds each root as a constant.",
+      "dependencies": "The target uses Mathlib’s matrix characteristic polynomial, the real-to-complex ring homomorphism and the finite product of monic factors.",
+      "hypotheses": "The dimension d is positive and the proposed factors are indexed by Fin d. Injectivity is an adjoining requirement on the same witnesses.",
+      "nonvacuity": "Repeated roots for any admissible matrix would prevent a factorization with an injective enumeration of all roots.",
+      "quantifiers": "The finite product ranges once over every index of the same root function chosen for the given admissible triple.",
+      "scope_and_credit": "The complex factorization expresses the affirmative direction of Àlvarez Montaner’s question. Section 5 mentions diagonalization as the resulting consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "273a43af0a08a055c41d2a90e336103fb1dab3e9d5bbc70a373012776460408f",
+  "repository": "lean4human/L4H-20261210-085039-7049-alvarez-montaner-veronese-determining-matrix",
+  "reviewer_operation": "site-review-0chI2RfYsv611BdMoDj7k6lv230x9SLYFXaptcMNUcE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final question on page 15 uses the matrix defined on page 10, with the positive Veronese index from Section 4.2. The frozen statement and target cover the prime-characteristic parameter range, digit coefficients with both support bounds, every matrix entry in the same order, and the full characteristic polynomial with distinct complex roots. Remark 4.5 gives numerical motivation. Theorem 4.4 proves the recurrence using the minimal polynomial, in which the characteristic polynomial can be used once simplicity is proved.",
+  "source_digest": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149",
+  "target_id": "proposition"
+}
