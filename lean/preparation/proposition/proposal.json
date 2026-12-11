@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be prime and let $m,r$ be positive integers with $r+1<m$. Set $d=m-r-1$.",
+      "id": "parameters",
+      "lean_fragment": "∀ p m r : ℕ, Nat.Prime p → 0 < r → r + 1 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $k$, let $M_{p,m}(k)$ be the coefficient of $z^k$ in $(1+z+\\cdots+z^{p-1})^m$",
+      "id": "digit-polynomial",
+      "lean_fragment": "noncomputable def wishpool_veroneseDigitPolynomial (p : ℕ) : ℕ[X] :=\n  ∑ k ∈ Finset.range p, X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with value zero for $k<0$ or $k>m(p-1)$.",
+      "id": "coefficient-support",
+      "lean_fragment": "noncomputable def wishpool_veroneseDigitCoefficient (p m : ℕ) (k : ℤ) : ℕ :=\n  if 0 ≤ k then ((wishpool_veroneseDigitPolynomial p) ^ m).coeff k.toNat else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determining matrix $U$ of the twisted Veronese construction is the $d\\times d$ matrix with entries\n$$\nU_{ij}=M_{p,m}\\bigl(r(p-1)+pi-j\\bigr),\\qquad 1\\le i,j\\le d.\n$$",
+      "id": "determining-matrix",
+      "lean_fragment": "Matrix (Fin (m - r - 1)) (Fin (m - r - 1)) ℝ :=\n  Matrix.of fun i j =>\n    wishpool_veroneseDigitCoefficient p m\n      ((p : ℤ) * ((r : ℤ) + i.val + 1) - ((r : ℤ) + j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $p,m,r$, are all the eigenvalues of $U$ distinct? Equivalently, do there exist pairwise distinct $\\lambda_1,\\ldots,\\lambda_d\\in\\mathbb{C}$ such that",
+      "id": "pairwise-distinct-roots",
+      "lean_fragment": "∃ roots : Fin (m - r - 1) → ℂ, Function.Injective roots ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\det(TI_d-U)=\\prod_{i=1}^d(T-\\lambda_i)\n\\quad\\text{in }\\mathbb{C}[T]?\n$$\nAn affirmative answer gives a diagonalization of $U$ over $\\mathbb{C}$.",
+      "id": "characteristic-polynomial",
+      "lean_fragment": "((wishpool_veroneseDeterminingMatrix p m r).map Complex.ofRealHom).charpoly =\n        ∏ i, (X - C (roots i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf6ec5fba4876c1580ecce08d06bf3984d36ca5e",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks whether each determining matrix in the prime-characteristic range has a characteristic polynomial with distinct complex roots. This entails a complex diagonalization.",
+      "credit": "Josep Àlvarez Montaner posed the question in Section 5 and gave numerical motivation in Remark 4.5. The matrix comes from the construction used by Florian Enescu and Yongwei Yao. The later formal spectrum result is credited to TrureTuring.",
+      "motivation": "Theorem 4.4 gives a recurrence for the complexity sequence of the twisted Veronese construction from the minimal polynomial of its determining matrix. Simple spectrum makes the characteristic polynomial usable in that recurrence.",
+      "statement": "Let $p$ be prime and let $m,r$ be positive integers with $r+1<m$. Set $d=m-r-1$. For an integer $k$, let $M_{p,m}(k)$ be the coefficient of $z^k$ in $(1+z+\\cdots+z^{p-1})^m$, with value zero for $k<0$ or $k>m(p-1)$. The determining matrix $U$ of the twisted Veronese construction is the $d\\times d$ matrix with entries\n$$\nU_{ij}=M_{p,m}\\bigl(r(p-1)+pi-j\\bigr),\\qquad 1\\le i,j\\le d.\n$$\n\nFor every such $p,m,r$, are all the eigenvalues of $U$ distinct? Equivalently, do there exist pairwise distinct $\\lambda_1,\\ldots,\\lambda_d\\in\\mathbb{C}$ such that\n$$\n\\det(TI_d-U)=\\prod_{i=1}^d(T-\\lambda_i)\n\\quad\\text{in }\\mathbb{C}[T]?\n$$\nAn affirmative answer gives a diagonalization of $U$ over $\\mathbb{C}$.",
+      "title": "Distinct eigenvalues of Àlvarez Montaner's Veronese determining matrix"
+    },
+    "zh": {
+      "contribution": "本题问素数特征下的每个决定矩阵是否都有单根复特征多项式。若成立，该矩阵在复数域上可对角化。",
+      "credit": "Josep Àlvarez Montaner 在第 5 节提出问题，并在注 4.5 记载数值动机。矩阵来自 Florian Enescu 与 Yongwei Yao 使用的构造，后续谱定理的形式化解答归功于 TrureTuring。",
+      "motivation": "定理 4.4 用决定矩阵的最小多项式给出扭曲 Veronese 构造的复杂度序列递推式。若特征值两两互异，特征多项式与最小多项式相同，因此可用特征多项式写出该递推式。",
+      "statement": "设 $p$ 为素数，$m,r$ 为满足 $r+1<m$ 的正整数，并令 $d=m-r-1$。对整数 $k$，以 $M_{p,m}(k)$ 表示 $(1+z+\\cdots+z^{p-1})^m$ 中 $z^k$ 的系数。当 $k<0$ 或 $k>m(p-1)$ 时，令该系数为零。扭曲 Veronese 构造的决定矩阵 $U$ 是一个 $d\\times d$ 矩阵，其条目为\n$$\nU_{ij}=M_{p,m}\\bigl(r(p-1)+pi-j\\bigr),\\qquad 1\\le i,j\\le d.\n$$\n\n对每一组这样的 $p,m,r$，$U$ 的特征值是否两两互异？等价地，是否存在两两互异的 $\\lambda_1,\\ldots,\\lambda_d\\in\\mathbb{C}$，使得\n$$\n\\det(TI_d-U)=\\prod_{i=1}^d(T-\\lambda_i)\n\\quad\\text{于 }\\mathbb{C}[T]\\text{ 中成立？}\n$$\n若答案为肯定，则 $U$ 可在 $\\mathbb{C}$ 上对角化。",
+      "title": "Àlvarez Montaner 的 Veronese 决定矩阵的特征值互异问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085039-7049-alvarez-montaner-veronese-determining-matrix",
+  "review_scope": {
+    "boundary_cases": "The minimum prime p = 2 and dimension d = 1 both occur. An empty block is outside the stated strict bound. Negative and excessively large coefficient indices produce zero.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is a complete factorization of the complex characteristic polynomial with one distinct root for each of its d linear factors.",
+      "correspondence": "The Fin shifts recover the paper’s one-based indices and the signed entry formula. The coefficient definition and complex scalar embedding preserve the matrix.",
+      "definitions": "The degree-k coefficient of the mth power of the digit polynomial gives M. Its zero extension and the stated one-based entry formula give U.",
+      "hypotheses": "The source works in prime characteristic with positive m and r and r + 1 < m. In Lean, m is positive as a consequence of that strict bound.",
+      "reviewer": "site-review-0chI2RfYsv611BdMoDj7k6lv230x9SLYFXaptcMNUcE",
+      "scope": "The registered question concerns the full simple spectrum for every admissible prime-characteristic block. The independent complexity-sequence and limit questions have their own paper locations.",
+      "source_statement": "The final bullet of Section 5 on page 15 asks if all eigenvalues of U are different, with diagonalization as the consequence. Sections 4.2 and 4.3 specify the parameters and U."
+    },
+    "dependencies": "The frozen target imports Mathlib and gives the digit polynomial, its coefficient function, and the determining matrix explicitly. The characteristic polynomial and complex embedding are standard Mathlib operations.",
+    "domains": "Parameters are natural numbers under the prime and positivity hypotheses. Coefficient indices are integers, matrix entries are real images of natural numbers, and characteristic roots are complex.",
+    "nonvacuity": "The admissible triple p = 2, m = 3, r = 1 has the one-entry matrix (3). Larger admissible dimensions impose injectivity on several distinct indices.",
+    "preparer": "site-publication-cf6ec5fba4876c1580ecce08d06bf3984d36ca5e",
+    "reviewer": "site-review-0chI2RfYsv611BdMoDj7k6lv230x9SLYFXaptcMNUcE",
+    "source_sha256": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149",
+    "target_digest": "f9943de95a2415cc932865bfa0189a732ec5c157222157e6af258d68704c0bc2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Josep Àlvarez Montaner"
+    ],
+    "locator": "§5, p. 15, final bullet. The determining matrix is defined in §4.3, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Josep Àlvarez Montaner posed the distinctness question in §5 and recorded the numerical conjecture in Remark 4.5. TrureTuring proves that the determining matrix has positive, simple eigenvalues for every integer base at least two and every admissible block, including the entire prime-characteristic range of the question.",
+    "revision": "cf6ec5fba4876c1580ecce08d06bf3984d36ca5e",
+    "sha256": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149"
+  },
+  "source_digest": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149",
+  "sources": {
+    "README.md": {
+      "sha256": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\nnoncomputable def wishpool_veroneseDigitPolynomial (p : ℕ) : ℕ[X] :=\n  ∑ k ∈ Finset.range p, X ^ k\n\nnoncomputable def wishpool_veroneseDigitCoefficient (p m : ℕ) (k : ℤ) : ℕ :=\n  if 0 ≤ k then ((wishpool_veroneseDigitPolynomial p) ^ m).coeff k.toNat else 0\n\n/-- The values of the two `Fin` indices are one less than the paper's indices. -/\nnoncomputable def wishpool_veroneseDeterminingMatrix (p m r : ℕ) :\n    Matrix (Fin (m - r - 1)) (Fin (m - r - 1)) ℝ :=\n  Matrix.of fun i j =>\n    wishpool_veroneseDigitCoefficient p m\n      ((p : ℤ) * ((r : ℤ) + i.val + 1) - ((r : ℤ) + j.val + 1))\n\n/-- The characteristic polynomial of the determining matrix has simple complex roots. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p m r : ℕ, Nat.Prime p → 0 < r → r + 1 < m →\n    ∃ roots : Fin (m - r - 1) → ℂ, Function.Injective roots ∧\n      ((wishpool_veroneseDeterminingMatrix p m r).map Complex.ofRealHom).charpoly =\n        ∏ i, (X - C (roots i))\n",
+    "state": "preparing",
+    "target_digest": "f9943de95a2415cc932865bfa0189a732ec5c157222157e6af258d68704c0bc2"
+  },
+  "target_id": "proposition"
+}

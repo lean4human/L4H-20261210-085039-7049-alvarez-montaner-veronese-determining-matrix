@@ -24,6 +24,30 @@
           "value": "特征值两两互异时，$U$ 的特征多项式与最小多项式相同。由定理 4.4，可用特征多项式给出复杂度序列的线性递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum prime p = 2 and dimension d = 1 both occur. An empty block is outside the stated strict bound. Negative and excessively large coefficient indices produce zero.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is a complete factorization of the complex characteristic polynomial with one distinct root for each of its d linear factors.",
+          "correspondence": "The Fin shifts recover the paper’s one-based indices and the signed entry formula. The coefficient definition and complex scalar embedding preserve the matrix.",
+          "definitions": "The degree-k coefficient of the mth power of the digit polynomial gives M. Its zero extension and the stated one-based entry formula give U.",
+          "hypotheses": "The source works in prime characteristic with positive m and r and r + 1 < m. In Lean, m is positive as a consequence of that strict bound.",
+          "reviewer": "site-review-0chI2RfYsv611BdMoDj7k6lv230x9SLYFXaptcMNUcE",
+          "scope": "The registered question concerns the full simple spectrum for every admissible prime-characteristic block. The independent complexity-sequence and limit questions have their own paper locations.",
+          "source_statement": "The final bullet of Section 5 on page 15 asks if all eigenvalues of U are different, with diagonalization as the consequence. Sections 4.2 and 4.3 specify the parameters and U."
+        },
+        "dependencies": "The frozen target imports Mathlib and gives the digit polynomial, its coefficient function, and the determining matrix explicitly. The characteristic polynomial and complex embedding are standard Mathlib operations.",
+        "domains": "Parameters are natural numbers under the prime and positivity hypotheses. Coefficient indices are integers, matrix entries are real images of natural numbers, and characteristic roots are complex.",
+        "evidence": {
+          "audit_sha256": "ed1328f7b35d76688f4c7b39e2dcfa89c6a5e7aa03793046dcb646c5456c3afd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "273a43af0a08a055c41d2a90e336103fb1dab3e9d5bbc70a373012776460408f"
+        },
+        "nonvacuity": "The admissible triple p = 2, m = 3, r = 1 has the one-entry matrix (3). Larger admissible dimensions impose injectivity on several distinct indices.",
+        "preparer": "site-publication-cf6ec5fba4876c1580ecce08d06bf3984d36ca5e",
+        "reviewer": "site-review-0chI2RfYsv611BdMoDj7k6lv230x9SLYFXaptcMNUcE",
+        "source_sha256": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149",
+        "target_digest": "f9943de95a2415cc932865bfa0189a732ec5c157222157e6af258d68704c0bc2"
+      },
       "source": {
         "authors": [
           "Josep Àlvarez Montaner"
@@ -34,7 +58,7 @@
         "revision": "cf6ec5fba4876c1580ecce08d06bf3984d36ca5e",
         "sha256": "429800f645cc275f87dbd036cdd8eb951b8cd1fb0c277ee63ee1b08ed1911149"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9943de95a2415cc932865bfa0189a732ec5c157222157e6af258d68704c0bc2"
     }
   }
